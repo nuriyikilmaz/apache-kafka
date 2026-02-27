@@ -1,0 +1,20 @@
+# Apache Kafka 3.6.1 KRaft - Local config örneği
+# Bu dosyayı kafka_2.13-3.6.1/config/kraft/server-local.properties olarak kopyalayın
+# log.dirs yolunu kendi KAFKA_HOME'unuza göre güncelleyin
+
+process.roles=broker,controller
+node.id=1
+controller.quorum.voters=1@localhost:9093
+
+listeners=PLAINTEXT://:9092,CONTROLLER://:9093
+inter.broker.listener.name=PLAINTEXT
+advertised.listeners=PLAINTEXT://localhost:9092
+controller.listener.names=CONTROLLER
+
+log.dirs=<KAFKA_HOME>/data/logs
+
+num.partitions=1
+offsets.topic.replication.factor=1
+transaction.state.log.replication.factor=1
+transaction.state.log.min.isr=1
+group.initial.rebalance.delay.ms=0

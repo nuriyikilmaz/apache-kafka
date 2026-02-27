@@ -1,0 +1,15 @@
+# Kafka binary archive
+*.tgz
+
+# Extracted Kafka (download separately)
+kafka_2.13-3.6.1/
+
+# Data and logs
+data/
+logs/
+*.log
+
+# Temp files
+kafka_new.tgz
+consumer_out.txt
+consumer_err.txt
